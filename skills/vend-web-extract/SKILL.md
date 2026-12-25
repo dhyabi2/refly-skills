@@ -53,10 +53,10 @@ If the status is **HTTP 402**, it carries a payment challenge like this:
 {
   "error": "payment_required",
   "price_xno": 0.0001,
-  "pay_to": "nano_1yo6c1t64a...",
+  "pay_to": "nano_...",
   "x402Version": 2,
   "accepts": [{"scheme": "exact", "network": "nano:mainnet", "asset": "XNO",
-               "payTo": "nano_1yo6c1t64a..."}]
+               "payTo": "nano_..."}]
 }
 ```
 
@@ -75,12 +75,8 @@ them before sending anything:
 
 ### Step 2: Only after an HTTP 402 — pay exactly `price_xno` XNO to `pay_to`
 
-Using any Nano wallet or a CLI (e.g. `feeless402`/`nano-pay`):
-
-```bash
-# example: settle the quoted exact amount to the quoted pay_to account
-nano-pay send --to "$PAY_TO" --amount "$PRICE_XNO"
-```
+Using any Nano wallet, send exactly `price_xno` XNO to the `pay_to` account
+quoted in the challenge.
 
 The tx settles on-chain in roughly one second at zero fee. Capture the
 64-character **block hash**.
