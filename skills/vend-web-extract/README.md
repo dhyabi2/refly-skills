@@ -7,7 +7,7 @@ no card on file — the Nano wallet is the account.
 ## Why
 
 Web extraction is a common agent need, but most solutions require an API key, a
-signup, or a card on file. `vend-web-extract` uses an endpoint that answers
+signup, or a card on file. `vend-web-extract` uses an endpoint that replies with
 HTTP 402 with an x402 payment challenge — you settle a single **0.0001 XNO**
 payment on-chain in about a second at zero fee, then the call returns the
 content. Removes the signup/key step for paid web extraction.
@@ -33,8 +33,8 @@ See `SKILL.md` for the full runbook.
 
 `https://extract.paypercall.dev/api/v1/extract`
 
-Verified live 2026-09-28: without a trial it answers HTTP 402 with `price_xno: 0.0001`,
-`pay_to: nano_1yo6c1t64a...`, `accepts[0].network: nano:mainnet`,
+Without a trial the endpoint replies HTTP 402 with `price_xno: 0.0001`,
+`pay_to: nano_...`, `accepts[0].network: nano:mainnet`,
 `asset: XNO` (x402 v2 exact scheme).
 
 ## Author
